@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker — Statistics</title>
+  <meta name="description" content="Visualize your spending with category pie charts and monthly bar charts." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-brand">
+        <span class="brand-icon">💰</span> ExpenseTracker
+      </a>
+      <div class="navbar-links">
+        <a href="index.html" class="nav-link">🏠 Home</a>
+        <a href="stats.html" class="nav-link active">📊 Stats</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="main-content">
+
+    <!-- Mini Stats -->
+    <div class="stat-summary-grid" id="statSummary">
+      <div class="stat-mini-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label">Transactions</div>
+      </div>
+      <div class="stat-mini-card">
+        <div class="stat-icon">📂</div>
+        <div class="stat-num" id="statCategories">0</div>
+        <div class="stat-label">Categories</div>
+      </div>
+      <div class="stat-mini-card">
+        <div class="stat-icon">💸</div>
+        <div class="stat-num" id="statAvgExpense">₹0</div>
+        <div class="stat-label">Avg Expense</div>
+      </div>
+      <div class="stat-mini-card">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-num" id="statTopCategory">—</div>
+        <div class="stat-label">Top Spending</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="stats-grid">
+
+      <!-- Pie Chart: Category-wise -->
+      <div class="chart-card">
+        <div class="chart-title">🥧 Category-wise Expenses</div>
+        <div class="chart-container" id="pieChartContainer">
+          <div class="spinner"></div>
+        </div>
+      </div>
+
+      <!-- Bar Chart: Monthly -->
+      <div class="chart-card">
+        <div class="chart-title">📊 Monthly Expense Trend</div>
+        <div class="chart-container" id="barChartContainer">
+          <div class="spinner"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
