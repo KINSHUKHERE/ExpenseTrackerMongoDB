@@ -1,61 +1,68 @@
-# 💰 ExpenseTracker
+# Premium MERN Fintech Expense Tracker
 
-A premium, dark-themed, full-stack Expense and Income Tracker built with Node.js, Express, MongoDB (Mongoose), and Vanilla Frontend technologies. It features dashboard summary statistics, a robust transaction management system, and beautiful interactive SVG visualizations for categories and trends.
-
----
-
-## 🌟 Features
-
-- **Dashboard Summary**: Real-time tracking and display of your **Total Balance**, **Total Income**, and **Total Expense** (with automatic currency formatting in ₹).
-- **Transaction Management**: 
-  - Add transactions (Income or Expense) specifying the amount, category, payment method, and custom notes.
-  - Interactive categorization system with distinct icons and custom colors.
-  - Quick transaction deletion with automatic state sync.
-- **Spending Visualizations**:
-  - **Category-wise Expenses**: A dynamic SVG donut chart that breaks down your expenses as percentages, complete with an interactive legend.
-  - **Monthly Expense Trend**: A gradient-styled bar chart showing monthly spending trends with interactive tooltips.
-- **Polished UX/UI**:
-  - CSS animations (fade-in, slide-up list items).
-  - Modern typography and a clean dark theme.
-  - Loading spinners for API requests and toast notifications for user actions (success/error).
+A world-class, premium, and fully responsive MERN stack Expense Tracker dashboard styled like modern SaaS products (resembling **Stripe, Mercury, and Ramp**). Built with Node.js, Express, MongoDB, Mongoose, and React.
 
 ---
 
-## 📁 Project Structure
+## 🎨 Global Visual & Design System
 
-```text
-ExpenseTrackerMongoDB/
-├── backend/
-│   ├── package.json         # Node.js dependencies
-│   └── server.js            # Express server & Mongoose setup
-├── frontend/
-│   ├── index.html           # Main dashboard
-│   ├── stats.html           # Statistics & charts page
-│   ├── style.css            # Custom responsive styles
-│   └── script.js            # Frontend logic & API calls
-└── .gitignore               # Ignored files
-```
+The user interface has been designed from the ground up to mimic a premium finance dashboard:
+- **Fintech Accent Palette**: Deep primary backgrounds (`#0B1120`), secondary navigation boundaries (`#111827`), elegant card surfaces (`#161F33`), and bright primary indicator accents (`#10B981`, `#EF4444`, `#3B82F6`, `#F97316`).
+- **Typography Scale**: High-impact metrics headings (`46px bold`), distinct page titles (`42px bold`), and uppercase card headers (`13px`).
+- **Floating Glassmorphic Navbar**: A fixed centered navigation capsule with an outline border, soft shadow depth, and backdrop saturation blur filters (`backdrop-filter`).
+- **Responsive Hamburger Layout**: Adapts natively to mobile screens with a click-outside toggle menu dropdown capsule.
+- **Spacious Layout Gaps**: Gaps set to `56px` section margins and `32px` card padding, collapsing cleanly to stacked `16px` containers on smaller screen viewports.
 
 ---
 
-## 🛠️ Tech Stack
+## 🚀 Key Features & Functionality
 
-- **Frontend**: HTML5, CSS3 (Grid, Flexbox, Custom Properties, Animations), Vanilla JavaScript (ES6, Fetch API, SVG charts)
-- **Backend**: Node.js, Express.js
-- **Database**: MongoDB (via Mongoose ODM)
+### 1. 🏠 Dynamic Greeting & KPI Dashboard
+- **Greeting Hero**: Shows a time-based morning/afternoon greeting (`Good Morning, Kinsh 👋`), current month summary, and navigation shortcut actions.
+- **Dynamic Financial Health Score**: Calculated dynamically based on your actual monthly savings rate:
+  $$\text{Health Score} = \text{Capped}\left(0, 100, \frac{\text{Savings}}{\text{Income}} \times 100\right)$$
+  Displays a progress gauge representing score status (Needs Attention, Good, Excellent).
+- **Fintech KPI metrics**: Shows Net Worth, Monthly Income, Monthly Expenses, and Net Savings with calculated **Month-over-Month comparison trends** (e.g. `+12.4% vs last month`).
+- **Subtle Circular Gradient Icons**: Metric titles feature circular gradient icons.
+- **Highest Spending Category & Account Balances**: Live extraction of top category spent (with total volume, transaction counts, and MoM deviations) and account totals (Cash, Card, Bank, UPI).
+
+### 2. 📋 Ledger Feed & Collapsible Filters
+- **Bank-ledger Rows**: Refactored transaction list items showing credit/debit status badges, short local dates, bold categories, note descriptors, and account method pills.
+- **Collapsible Search & Advanced Filters**: Click the **🔍 Filters** toggle next to the CSV exporter to slide down search bounds, type filters (Credit/Debit), categories, accounts, date ranges, and custom price filters.
+- **Data Export & Bulk Deletions**: Select individual rows via checkboxes or select all to export a localized CSV sheet or delete multiple rows at once.
+
+### 3. 📊 Interactive Analytics & BI charts
+- **Cash Flow centerpiece**: Full-width monthly comparison chart with background dotted track grid lines, custom legend indicators, and rounded animated column pillars that grow and glow on hover.
+- **Automatic Monthly Report**: Calculates monthly aggregates, daily averages, top categories, and largest single purchases for the current month.
+- **Category Share progress**: Visualizes category percentage distributions using a custom SVG donut chart with hover-reactive vertical details and progress bars.
+- **Savings growth trend**: Plots month-over-month savings trend lines using animated SVG paths.
+
+### 4. 🎯 Budgets & Goal Planners
+- **Category Budgets**: Set monthly limits per category. Progress bars reflect utilization percentages, showing warnings (orange at **80%**) and alerts (red when exceeded).
+- **Savings Goals**: Set specific targets (e.g. MacBook Pro). Displays estimations for monthly timelines, saved values, and remaining balances alongside custom animated **SVG circular progress rings**.
+
+### 5. ⚙️ Simplified Settings Panel
+- **Appearance preferences**: Toggle between Light, Dark, and System theme configurations.
+- **Data & Logs**: Quick triggers to export a CSV of all historical transactions or clear system activity audits.
 
 ---
 
-## 🚀 Getting Started
+## 🛠️ Technology Stack
 
-Follow these steps to run the application locally:
+- **Frontend**: React, Vite, Vanilla CSS.
+- **Backend**: Node.js, Express.js.
+- **Database**: MongoDB, Mongoose ORM.
+- **Tools**: PostCSS, Vite Rolldown, MERN routing, LocalStorage.
 
-### Prerequisites
-- [Node.js](https://nodejs.org/) installed
-- [MongoDB](https://www.mongodb.com/) installed and running locally on standard port `27017`
+---
 
-### 1. Backend Setup
-1. Open your terminal and navigate to the backend directory:
+## ⚙️ Getting Started
+
+### 1. Prerequisite
+Ensure you have **Node.js** and **MongoDB** installed and running on your local machine.
+
+### 2. Backend Installation & Start
+1. Navigate to the backend directory:
    ```bash
    cd backend
    ```
@@ -65,26 +72,17 @@ Follow these steps to run the application locally:
    ```
 3. Start the Express server:
    ```bash
-   node server.js
+   npm start
    ```
-   *The server will start running on [http://localhost:3000](http://localhost:3000).*
+   *The backend will boot up at `http://localhost:5000`.*
 
-### 2. Frontend Setup
-1. Locate the `frontend/` directory.
-2. Open the `index.html` file in any modern web browser.
-   *Alternatively, you can run a local server (e.g., using Live Server in VS Code) to serve the frontend files.*
-
----
-
-## 📡 API Reference
-
-The backend runs an Express server exposing the following REST API endpoints:
-
-| Endpoint | Method | Description | Request Body / Params |
-| :--- | :--- | :--- | :--- |
-| `/all` | `GET` | Retrieve all transactions | None |
-| `/add` | `POST` | Add a new transaction | `{ "title": String, "amount": Number, "category": String, "date": String, "note": String }` |
-| `/delete/:id` | `DELETE` | Delete a transaction by ID | `id` (as URL parameter) |
-| `/clear` | `DELETE` | Clear all data (testing/development) | None |
-
-*Note: In the database, expense amounts are saved as negative values, while income amounts are saved as positive values.*
+### 3. Frontend Installation & Start
+1. Navigate to the frontend directory:
+   ```bash
+   cd ../frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+   *The frontend will boot up at `http://localhost:5173`.*

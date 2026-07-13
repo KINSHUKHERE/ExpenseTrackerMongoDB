@@ -19,6 +19,7 @@ const expenseSchema = new mongoose.Schema({
   category: String,
   date: String,
   note: String,
+  payment: String,
 });
 
 // Model
@@ -47,9 +48,23 @@ app.delete("/delete/:id", async (req, res) => {
   res.send("Deleted");
 });
 
+// ❌ Bulk Delete Expenses
+app.post("/delete-bulk", async (req, res) => {
+  try {
+    const { ids } = req.body;
+    if (!Array.isArray(ids)) {
+      return res.status(400).send("Expected an array of ids");
+    }
+    await Expense.deleteMany({ _id: { $in: ids } });
+    res.send("Bulk deleted successfully");
+  } catch (err) {
+    res.status(500).send(err);
+  }
+});
+
 // 🚀 Start Server
-app.listen(3000, () => {
-  console.log("Server running on port 3000");
+app.listen(5000, () => {
+  console.log("Server running on port http://localhost:5000");
 });
 
 // Clear all data (for testing)
