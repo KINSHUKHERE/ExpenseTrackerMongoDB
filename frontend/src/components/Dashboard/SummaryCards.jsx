@@ -2,7 +2,6 @@ import React from "react";
 import { formatCurrency } from "../../utils/format";
 
 export default function SummaryCards({ transactions, budgets = {} }) {
-  // Aggregate KPIs
   const totals = transactions.reduce(
     (acc, t) => {
       if (t.amount > 0) {
@@ -20,7 +19,6 @@ export default function SummaryCards({ transactions, budgets = {} }) {
   const balanceSign = totals.balance < 0 ? "-" : "";
   const savingsSign = savings < 0 ? "-" : "";
 
-  // Dynamic Greeting
   const getGreeting = () => {
     const hr = new Date().getHours();
     if (hr < 12) return "Good Morning";
@@ -30,7 +28,7 @@ export default function SummaryCards({ transactions, budgets = {} }) {
 
   const currentMonthName = new Date().toLocaleDateString("en-IN", { month: "long" });
 
-  // Calculate Health Score: savings rate (Savings / Income) * 100
+  // Savings rate used for health score
   const savingsRate = totals.income > 0 ? (savings / totals.income) * 100 : 0;
   const healthScore = totals.income > 0 ? Math.max(0, Math.min(100, Math.round(savingsRate))) : 50;
 
@@ -44,14 +42,13 @@ export default function SummaryCards({ transactions, budgets = {} }) {
     healthColor = "var(--accent-yellow)";
   }
 
-  // Calculate MoM differences
+  // Month-over-month comparison
   const now = new Date();
   const curMonth = now.getMonth();
   const curYear = now.getFullYear();
   const prevMonth = curMonth === 0 ? 11 : curMonth - 1;
   const prevMonthYear = curMonth === 0 ? curYear - 1 : curYear;
 
-  // Filter previous month data
   const prevMonthTxns = transactions.filter(t => {
     const d = new Date(t.date);
     return d.getMonth() === prevMonth && d.getFullYear() === prevMonthYear;
@@ -66,24 +63,23 @@ export default function SummaryCards({ transactions, budgets = {} }) {
     { income: 0, expense: 0 }
   );
 
-  // Income Trend
   let incomeTrend = 12.4;
   if (prevTotals.income > 0) {
     incomeTrend = ((totals.income - prevTotals.income) / prevTotals.income) * 100;
   }
-  // Expense Trend
+
   let expenseTrend = -4.8;
   if (prevTotals.expense > 0) {
     expenseTrend = ((totals.expense - prevTotals.expense) / prevTotals.expense) * 100;
   }
-  // Savings Trend
+
   let savingsTrend = 8.2;
   const prevSavings = prevTotals.income - prevTotals.expense;
   if (prevSavings > 0) {
     savingsTrend = ((savings - prevSavings) / prevSavings) * 100;
   }
 
-  // Calculate highest spending category and metrics
+  // Top spending category
   let topCategory = "—";
   let topCategoryTotalSpent = 0;
   let txCount = 0;
@@ -120,7 +116,7 @@ export default function SummaryCards({ transactions, budgets = {} }) {
     }
   }
 
-  // Budget status check
+  // Check if any budget is exceeded
   let isOverBudget = false;
   if (budgets && Object.keys(budgets).length > 0) {
     const curMonthExpensesGroup = {};
@@ -141,7 +137,7 @@ export default function SummaryCards({ transactions, budgets = {} }) {
     }
   }
 
-  // Calculate account balances dynamically (mocking base values + actual transactions)
+  // Account balances (base values adjusted by matching transactions)
   const baseAccounts = {
     "💵 Cash": 3400,
     "💳 Card": 12000,
@@ -159,19 +155,18 @@ export default function SummaryCards({ transactions, budgets = {} }) {
 
   return (
     <div style={{ marginBottom: "48px" }}>
-      {/* 1. GREETING HERO SECTION */}
-      <div 
-        style={{ 
-          background: "var(--bg-secondary)", 
-          border: "1px solid var(--border-color)", 
-          borderRadius: "var(--radius-xl)", 
-          padding: "36px", 
+      {/* Greeting hero */}
+      <div
+        style={{
+          background: "var(--bg-secondary)",
+          border: "1px solid var(--border-color)",
+          borderRadius: "var(--radius-xl)",
+          padding: "36px",
           marginBottom: "48px",
           position: "relative",
           overflow: "hidden"
         }}
       >
-        {/* Subtle Background Glow */}
         <div style={{ position: "absolute", top: "-100px", right: "-100px", width: "300px", height: "300px", borderRadius: "50%", background: "radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0) 70%)", pointerEvents: "none" }} />
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "24px" }}>
@@ -183,23 +178,22 @@ export default function SummaryCards({ transactions, budgets = {} }) {
               Here's your financial summary for {currentMonthName} 2026.
             </p>
 
-            {/* Quick Actions Shortcuts */}
             <div style={{ display: "flex", gap: "12px", marginTop: "24px" }}>
-              <button 
+              <button
                 onClick={() => {
                   const target = document.querySelector("#transactionList");
                   if (target) target.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="type-btn active-income" 
+                className="type-btn active-income"
                 style={{ fontSize: "0.75rem", padding: "8px 16px", borderRadius: "20px", border: "none" }}
               >
                 📋 View Transactions
               </button>
-              <button 
+              <button
                 onClick={() => {
                   window.scrollTo({ top: document.body.scrollHeight / 2, behavior: "smooth" });
                 }}
-                className="type-btn" 
+                className="type-btn"
                 style={{ fontSize: "0.75rem", padding: "8px 16px", borderRadius: "20px", borderColor: "var(--border-color)" }}
               >
                 🎯 Adjust Budgets
@@ -207,13 +201,13 @@ export default function SummaryCards({ transactions, budgets = {} }) {
             </div>
           </div>
 
-          {/* Financial Health Score widget */}
-          <div 
-            style={{ 
-              background: "rgba(255, 255, 255, 0.02)", 
-              border: "1px solid var(--border-color)", 
-              borderRadius: "var(--radius-lg)", 
-              padding: "20px 24px", 
+          {/* Health score */}
+          <div
+            style={{
+              background: "rgba(255, 255, 255, 0.02)",
+              border: "1px solid var(--border-color)",
+              borderRadius: "var(--radius-lg)",
+              padding: "20px 24px",
               minWidth: "220px"
             }}
           >
@@ -223,7 +217,6 @@ export default function SummaryCards({ transactions, budgets = {} }) {
             <div style={{ fontSize: "1.75rem", fontWeight: "800", color: healthColor, display: "flex", alignItems: "baseline", gap: "4px" }}>
               {healthScore} <span style={{ fontSize: "0.85rem", color: "var(--text-muted)" }}>/100</span>
             </div>
-            {/* Progress indicator */}
             <div style={{ width: "100%", height: "4px", background: "rgba(255, 255, 255, 0.05)", borderRadius: "2px", overflow: "hidden", marginTop: "8px" }}>
               <div style={{ height: "100%", width: `${healthScore}%`, background: healthColor }} />
             </div>
@@ -234,17 +227,16 @@ export default function SummaryCards({ transactions, budgets = {} }) {
         </div>
       </div>
 
-      {/* 2. LARGE FINANCIAL OVERVIEW KPI CARDS */}
-      <div 
-        className="summary-grid" 
-        style={{ 
-          display: "grid", 
-          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", 
-          gap: "24px", 
-          marginBottom: "48px" 
+      {/* KPI cards */}
+      <div
+        className="summary-grid"
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+          gap: "24px",
+          marginBottom: "48px"
         }}
       >
-        {/* KPI: Balance */}
         <div className="summary-card balance" style={{ border: "1px solid var(--border-color)", borderRadius: "var(--radius-lg)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             <div style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--text-muted)", fontWeight: "700" }}>
@@ -262,7 +254,6 @@ export default function SummaryCards({ transactions, budgets = {} }) {
           </div>
         </div>
 
-        {/* KPI: Income */}
         <div className="summary-card income" style={{ border: "1px solid var(--border-color)", borderRadius: "var(--radius-lg)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             <div style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--text-muted)", fontWeight: "700" }}>
@@ -282,7 +273,6 @@ export default function SummaryCards({ transactions, budgets = {} }) {
           </div>
         </div>
 
-        {/* KPI: Expenses */}
         <div className="summary-card expense" style={{ border: "1px solid var(--border-color)", borderRadius: "var(--radius-lg)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             <div style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--text-muted)", fontWeight: "700" }}>
@@ -302,7 +292,6 @@ export default function SummaryCards({ transactions, budgets = {} }) {
           </div>
         </div>
 
-        {/* KPI: Savings */}
         <div className="summary-card savings" style={{ border: "1px solid var(--border-color)", borderRadius: "var(--radius-lg)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
             <div style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--text-muted)", fontWeight: "700" }}>
@@ -323,9 +312,8 @@ export default function SummaryCards({ transactions, budgets = {} }) {
         </div>
       </div>
 
-      {/* Additional Stats Section: Top Category & Accounts */}
+      {/* Top category and account balance cards */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "24px" }}>
-        {/* Enriched Highest Spending Category Card */}
         <div className="card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "28px 32px" }}>
           <div style={{ flex: 1 }}>
             <div style={{ fontSize: "0.75rem", textTransform: "uppercase", color: "var(--text-muted)", fontWeight: "700", letterSpacing: "0.08em" }}>
@@ -347,7 +335,6 @@ export default function SummaryCards({ transactions, budgets = {} }) {
           <span style={{ fontSize: "2.8rem", opacity: 0.25, alignSelf: "flex-start" }}>🔥</span>
         </div>
 
-        {/* Account Balances Grid */}
         <div className="card" style={{ padding: "28px 32px" }}>
           <div style={{ fontSize: "0.75rem", textTransform: "uppercase", color: "var(--text-muted)", fontWeight: "700", letterSpacing: "0.08em", marginBottom: "14px" }}>
             Account Balances

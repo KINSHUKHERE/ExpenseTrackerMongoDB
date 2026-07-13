@@ -114,7 +114,7 @@ export default function TransactionList({
         </div>
       </div>
 
-      {/* Bulk Action Controls */}
+      {/* Bulk actions toolbar */}
       {selectedIds.length > 0 && (
         <div
           style={{
@@ -158,7 +158,7 @@ export default function TransactionList({
         </div>
       )}
 
-      {/* List Header Checkbox */}
+      {/* Select-all header */}
       {sortedTransactions.length > 0 && (
         <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px 20px", background: "var(--bg-input)", borderBottom: "1px solid var(--border-color)", borderTopLeftRadius: "var(--radius-md)", borderTopRightRadius: "var(--radius-md)" }}>
           <input
@@ -205,7 +205,7 @@ export default function TransactionList({
                 }}
                 className="txn-feed-row"
               >
-                {/* Checkbox */}
+
                 <input
                   type="checkbox"
                   checked={isChecked}
@@ -213,7 +213,7 @@ export default function TransactionList({
                   style={{ cursor: "pointer", marginRight: "12px", width: "16px", height: "16px", flexShrink: 0 }}
                 />
 
-                {/* Bank icon indicator */}
+
                 <div 
                   style={{ 
                     width: "40px", 
@@ -231,7 +231,7 @@ export default function TransactionList({
                   {isIncome ? "📥" : "📤"}
                 </div>
 
-                {/* Ledger Details */}
+
                 <div style={{ flex: 1, minWidth: 0, paddingRight: "16px" }}>
                   <div style={{ fontSize: "0.925rem", fontWeight: "600", color: "var(--text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {t.category || "General"}
@@ -243,7 +243,7 @@ export default function TransactionList({
                   </div>
                 </div>
 
-                {/* Bank status & Date */}
+
                 <div className="txn-meta-right">
                   <span className="txn-date-label" style={{ fontSize: "0.8rem", color: "var(--text-secondary)", fontWeight: "500" }}>
                     {shortDateStr}
@@ -266,7 +266,7 @@ export default function TransactionList({
                     {isIncome ? "Credit" : "Debit"}
                   </span>
 
-                  {/* Ledger Value */}
+
                   <span 
                     className="txn-amount-val"
                     style={{ 
@@ -281,7 +281,7 @@ export default function TransactionList({
                     {formatCurrency(t.amount)}
                   </span>
 
-                  {/* Delete Trigger */}
+
                   <button
                     onClick={() => onDeleteTransaction(t._id)}
                     style={{

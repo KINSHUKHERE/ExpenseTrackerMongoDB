@@ -434,20 +434,16 @@ export default function App() {
       <main className="main-content">
         {activeTab === "home" ? (
           <>
-            {/* 1. Greeting Hero & 2. Large Financial Overview */}
             <SummaryCards transactions={transactions} budgets={budgets} />
 
-            {/* 3. Monthly Cash Flow Chart Centerpiece */}
             <div style={{ marginBottom: "56px" }}>
               <MonthlyBarChart transactions={transactions} />
             </div>
 
-            {/* 4. Quick Insights Highlights */}
             <div style={{ marginBottom: "56px" }}>
               <Insights transactions={transactions} goals={goals} />
             </div>
 
-            {/* 5. Budgets Tracker */}
             <div style={{ marginBottom: "56px" }}>
               <BudgetProgress
                 transactions={transactions}
@@ -457,7 +453,6 @@ export default function App() {
               />
             </div>
 
-            {/* 7. Recent Transactions Feed (Top 5) */}
             <div style={{ marginBottom: "56px" }}>
               <TransactionList
                 transactions={filteredTxns.slice(0, 5)}
@@ -467,7 +462,6 @@ export default function App() {
               />
             </div>
 
-            {/* 8. Goals Tracker */}
             <div style={{ marginBottom: "56px" }}>
               <GoalsList
                 goals={goals}
@@ -477,7 +471,6 @@ export default function App() {
               />
             </div>
 
-            {/* 9. Calendar Heatmap */}
             <div style={{ marginBottom: "56px" }}>
               <Heatmap
                 transactions={transactions}
@@ -524,25 +517,15 @@ export default function App() {
           </div>
         ) : activeTab === "stats" ? (
           <div className="stats-grid">
-            {/* Automatic Monthly Report summary */}
             <Reports transactions={transactions} />
-
-            {/* Spending Pie chart and Share table list */}
             <CategoryPieChart transactions={transactions} />
-
-            {/* side-by-side Comparative Monthly bars */}
             <MonthlyBarChart transactions={transactions} />
-
-            {/* Savings SVG trend line graphs */}
             <SavingsTrendLine transactions={transactions} />
           </div>
         ) : (
-          // Redesigned Settings Page
           <div style={{ display: "flex", flexDirection: "column", gap: "28px", maxWidth: "600px", margin: "0 auto" }}>
-            {/* Appearance Setting */}
             <ThemeSelector theme={theme} onChangeTheme={handleChangeTheme} />
 
-            {/* Data & Export Card */}
             <div className="card" style={{ padding: "32px" }}>
               <div className="card-title" style={{ fontSize: "1.05rem", fontWeight: "700" }}>📁 Data & Export</div>
               <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", marginBottom: "20px" }}>Export report ledgers or clear system activity audits.</p>

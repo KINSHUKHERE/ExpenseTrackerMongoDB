@@ -19,7 +19,7 @@ export default function Insights({ transactions, goals = [] }) {
   );
   const prevTotal = prevExpenses.reduce((s, t) => s + Math.abs(t.amount), 0);
 
-  // 1. Compare Current vs Previous
+  // Compare current vs previous month spending
   let changePercentText = "";
   if (prevTotal > 0) {
     const pct = ((curTotal - prevTotal) / prevTotal) * 100;
@@ -32,7 +32,7 @@ export default function Insights({ transactions, goals = [] }) {
     changePercentText = `📈 Keep tracking transactions to unlock month-over-month comparisons!`;
   }
 
-  // 2. Top Category percentage share
+  // Top category share
   let topCategoryText = "";
   if (curTotal > 0) {
     const catMap = {};
@@ -51,7 +51,7 @@ export default function Insights({ transactions, goals = [] }) {
     topCategoryText = `🍔 Category spending share insights will show here once you log expenses.`;
   }
 
-  // 3. Actionable saving tip
+  // Actionable saving tip
   let tipText = "💡 Save money by subscribing to only active streaming services.";
   if (curTotal > 0) {
     const catMap = {};
@@ -66,7 +66,7 @@ export default function Insights({ transactions, goals = [] }) {
     }
   }
 
-  // 4. Goal completion estimated timeline update
+  // Goal timeline
   let goalText = "";
   if (goals && goals.length > 0) {
     const activeGoal = goals[0];
@@ -87,22 +87,18 @@ export default function Insights({ transactions, goals = [] }) {
         <span className="icon">💡</span> Smart Financial Insights
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: "14px", marginTop: "8px" }}>
-        {/* Insight Item 1 */}
         <div style={{ fontSize: "0.85rem", color: "var(--text-secondary)", display: "flex", alignItems: "flex-start", gap: "8px" }}>
           <span>{changePercentText}</span>
         </div>
 
-        {/* Insight Item 2 */}
         <div style={{ fontSize: "0.85rem", color: "var(--text-secondary)", display: "flex", alignItems: "flex-start", gap: "8px" }}>
           <span>{topCategoryText}</span>
         </div>
 
-        {/* Insight Item 3 */}
         <div style={{ fontSize: "0.85rem", color: "var(--text-secondary)", display: "flex", alignItems: "flex-start", gap: "8px" }}>
           <span>{tipText}</span>
         </div>
 
-        {/* Insight Item 4 */}
         {goalText && (
           <div style={{ fontSize: "0.85rem", color: "var(--text-secondary)", display: "flex", alignItems: "flex-start", gap: "8px" }}>
             <span>{goalText}</span>

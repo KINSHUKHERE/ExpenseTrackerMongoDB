@@ -54,7 +54,7 @@ export default function MonthlyBarChart({ transactions }) {
           📊 Monthly Cash Flow (Income vs Expenses)
         </div>
         
-        {/* Custom Legend */}
+        {/* Legend */}
         <div style={{ display: "flex", gap: "16px", fontSize: "0.75rem", fontWeight: "600" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
             <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--accent-green)" }} />
@@ -73,7 +73,7 @@ export default function MonthlyBarChart({ transactions }) {
 
       <div className="chart-container" style={{ position: "relative", minHeight: "220px", paddingBottom: "30px" }}>
         
-        {/* Background dotted grid guides */}
+        {/* Background grid guides */}
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: "30px", display: "flex", flexDirection: "column", justifyContent: "space-between", pointerEvents: "none", zIndex: 1 }}>
           <div style={{ borderBottom: "1px dashed rgba(255,255,255,0.03)", width: "100%" }} />
           <div style={{ borderBottom: "1px dashed rgba(255,255,255,0.03)", width: "100%" }} />
@@ -81,7 +81,7 @@ export default function MonthlyBarChart({ transactions }) {
           <div style={{ borderBottom: "1px dashed rgba(255,255,255,0.03)", width: "100%" }} />
         </div>
 
-        {/* Bars Container */}
+        {/* Bars */}
         <div className="bar-chart" style={{ width: "100%", height: "200px", gap: "24px", position: "relative", zIndex: 2, display: "flex", alignItems: "flex-end" }}>
           {months.map(([month, val], i) => {
             const incHeight = maxVal > 0 ? (val.income / maxVal) * 100 : 0;
@@ -94,10 +94,8 @@ export default function MonthlyBarChart({ transactions }) {
             return (
               <div className="bar-group" key={month} style={{ flex: 1, minWidth: "50px", height: "100%" }}>
                 
-                {/* Side-by-side Comparative Pillars */}
                 <div style={{ display: "flex", width: "100%", height: "100%", alignItems: "flex-end", gap: "4px" }}>
                   
-                  {/* Income Pillar (Green) */}
                   <div
                     className="bar"
                     style={{
@@ -119,7 +117,6 @@ export default function MonthlyBarChart({ transactions }) {
                     </div>
                   </div>
 
-                  {/* Expense Pillar (Red) */}
                   <div
                     className="bar"
                     style={{
@@ -142,7 +139,7 @@ export default function MonthlyBarChart({ transactions }) {
                   </div>
                 </div>
 
-                {/* Subtitle labels & net savings indicators */}
+                {/* Month label and net savings */}
                 <div style={{ marginTop: "10px", textAlign: "center", display: "flex", flexDirection: "column", gap: "2px" }}>
                   <div style={{ fontSize: "0.65rem", fontWeight: "700", color: savingsAmt >= 0 ? "var(--accent-teal)" : "var(--accent-red)" }}>
                     {savingsAmt >= 0 ? "+" : ""}{formatCurrency(savingsAmt)}
