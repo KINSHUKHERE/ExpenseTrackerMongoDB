@@ -6,8 +6,6 @@ import TransactionForm from "./components/Dashboard/TransactionForm";
 import TransactionList from "./components/Transactions/TransactionList";
 import AdvancedFilters from "./components/Transactions/AdvancedFilters";
 import BudgetProgress from "./components/Dashboard/BudgetProgress";
-import MonthlyComparison from "./components/Dashboard/MonthlyComparison";
-import RecentActivityFeed from "./components/Dashboard/RecentActivityFeed";
 import GoalsList from "./components/Dashboard/GoalsList";
 import CategoryPieChart from "./components/Stats/CategoryPieChart";
 import MonthlyBarChart from "./components/Stats/MonthlyBarChart";

@@ -66,9 +66,3 @@ app.post("/delete-bulk", async (req, res) => {
 app.listen(5000, () => {
   console.log("Server running on port http://localhost:5000");
 });
-
-// Clear all data (for testing)
-app.delete("/clear", async (req, res) => {
-  await Expense.deleteMany({});
-  res.send("All data deleted");
-});
