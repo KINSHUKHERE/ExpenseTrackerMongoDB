@@ -1,14 +1,20 @@
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 
+const PORT = process.env.PORT || 5000;
+const MONGODB_URI = process.env.MONGODB_URI || "mongodb://localhost:27017/expenseDB";
+
 // MongoDB Connection
 mongoose
-  .connect("mongodb://localhost:27017/expenseDB")
+  .connect(MONGODB_URI)
   .then(() => console.log("MongoDB Connected"))
   .catch((err) => console.log(err));
 
@@ -63,6 +69,6 @@ app.post("/delete-bulk", async (req, res) => {
 });
 
 // 🚀 Start Server
-app.listen(5000, () => {
-  console.log("Server running on port http://localhost:5000");
+app.listen(PORT, () => {
+  console.log(`Server running on port http://localhost:${PORT}`);
 });
